@@ -10,6 +10,27 @@ A Model Context Protocol (MCP) server with explicit permission controls for inte
 
 This server provides a unified interface for AI assistants to search, read, and intelligently update data in Yandex Disk and Yandex Wiki, without resorting to scraping or undocumented APIs.
 
+<p align="center">
+  <a href="#try-it-without-credentials"><img alt="Credential-free demo" src="https://img.shields.io/badge/Credential--free%20demo-0F766E?style=for-the-badge" height="32"></a>
+  <a href="#test-the-tool-exposure-policy"><img alt="Tool exposure checks" src="https://img.shields.io/badge/Tool%20exposure%20checks-1D4ED8?style=for-the-badge" height="32"></a>
+  <a href="docs/deployment.md"><img alt="Deployment guide" src="https://img.shields.io/badge/Deployment%20guide-475569?style=for-the-badge" height="32"></a>
+</p>
+
+<details>
+<summary>Trace a tool call through its permission checks</summary>
+
+```mermaid
+flowchart TD
+    Client["MCP client"] --> Registry["Typed tool registry"]
+    Registry --> Policy["Permissions and allowed paths"]
+    Policy -->|Allowed| Yandex["Official Disk or Wiki API"]
+    Policy -->|Denied| Reject["Reject before the upstream call"]
+```
+
+The [mocked permission demo](examples/permission_demo.py) checks both a write under a read-only profile and a path outside the configured root. See the [architecture guide](docs/architecture.md) for authentication, service boundaries, and transport options.
+
+</details>
+
 ## At a glance
 
 | | |
